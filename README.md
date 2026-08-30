@@ -1,3 +1,13 @@
+# Moodle self-registration with admin approval (`auth_emailapproval`)
+
+Self-registration authentication plugin for Moodle 5.2 (PHP 8.4): users
+register themselves, confirm their email address, and the account stays
+suspended until an administrator approves it from a protected admin page.
+Drop-in replacement for the abandoned `auth_emailadmin` plugin.
+Licensed GPL-3.0-or-later. Documentation in French below.
+
+---
+
 # Auto-inscription Moodle avec approbation administrative
 
 `auth_emailapproval` fournit le workflow suivant pour Moodle 5.2 :
@@ -20,8 +30,9 @@ envoyée en `POST` avec le `sesskey` Moodle.
 - PHP 8.4, qui est la version de la cible de production ;
 - arborescence Moodle 5.2 avec répertoire Web `public/`.
 
-Le plugin est volontairement marqué en version bêta tant que la recette
-fonctionnelle complète n'a pas été exécutée sur un clone isolé de la cible.
+La recette fonctionnelle complète a été exécutée sur un clone isolé de la
+cible le 25/08/2026, puis sur la production ; le plugin conserve néanmoins
+la mention bêta dans `version.php`.
 
 ## Validation hors production
 
@@ -37,9 +48,9 @@ La version 0.1.0 a été contrôlée avec le code exact de Moodle
   l'administrateur puis connexion réussie.
 
 Le banc local utilisait PostgreSQL 18 et PHP 8.5. Les avertissements de
-dépréciation venaient du cœur Moodle, dont cette branche cible PHP 8.4. Une
-dernière recette sur un clone du CT de production reste donc nécessaire pour
-valider l'association réelle PHP 8.4 et MariaDB avant activation publique.
+dépréciation venaient du cœur Moodle, dont cette branche cible PHP 8.4. La
+recette finale a donc été refaite sur un clone de la cible de production
+(PHP 8.4, MariaDB 11.8.6) avant l'activation publique du 25/08/2026.
 
 ## Installation prévue
 
